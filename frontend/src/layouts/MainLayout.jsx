@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet, Link } from 'react-router-dom'
+
+import {
+  NavLink,
+  Outlet,
+  Link,
+} from 'react-router-dom'
 
 import {
   House,
@@ -15,6 +20,7 @@ import {
   Images,
   History,
   LogOut,
+  LogIn,
   UserCircle,
   CalendarDays,
   Mail,
@@ -36,21 +42,42 @@ const navigation = [
 
   { path: '/', label: 'Home', icon: House },
 
-  { path: '/donations', label: 'Donations', icon: HandCoins },
+  {
+    path: '/donations',
+    label: 'Donations',
+    icon: HandCoins,
+  },
 
-  { path: '/expenses', label: 'Expenses', icon: Wallet },
+  {
+    path: '/expenses',
+    label: 'Expenses',
+    icon: Wallet,
+  },
 
-  { path: '/reports', label: 'Reports', icon: FileText },
+  {
+    path: '/reports',
+    label: 'Reports',
+    icon: FileText,
+  },
 
 ]
 
 export default function MainLayout() {
 
-  const { user, logout } = useAuth()
+  const {
+    user,
+    logout,
+    isAuthenticated,
+  } = useAuth()
 
-  const { isDarkMode, toggleTheme } = useTheme()
+  const {
+    isDarkMode,
+    toggleTheme,
+  } = useTheme()
 
-  const isAdmin = user?.username === 'chirudeep'
+  const isAdmin =
+    isAuthenticated &&
+    user?.username === 'chirudeep'
 
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -60,11 +87,15 @@ export default function MainLayout() {
     useState(false)
 
 
+  // Check email management permission
+
   useEffect(() => {
 
-    const controller = new AbortController()
-
     setCanManageEmails(false)
+
+    if (!isAuthenticated) return
+
+    const controller = new AbortController()
 
     api.get('/email-recipients/permission', {
 
@@ -96,11 +127,13 @@ export default function MainLayout() {
 
     return () => controller.abort()
 
-  }, [user?.username])
+  }, [isAuthenticated, user?.username])
 
 
   const closeMenu = () => setMenuOpen(false)
 
+
+  // Logout
 
   const handleLogout = async () => {
 
@@ -131,9 +164,34 @@ export default function MainLayout() {
   }
 
 
+  // Navigation for public visitors
+
+  const visibleNavigation = isAuthenticated
+
+    ? navigation
+
+    : [
+
+        {
+          path: '/',
+          label: 'Home',
+          icon: House,
+        },
+
+        {
+          path: '/login',
+          label: 'Sign In',
+          icon: LogIn,
+        },
+
+      ]
+
+
   return (
 
     <div className="app-container">
+
+      {/* Main Header */}
 
       <header className="main-header">
 
@@ -160,42 +218,55 @@ export default function MainLayout() {
 
           <div className="header-actions">
 
-            <Link
+            {isAuthenticated ? (
 
-              to="/bank"
+              <>
 
-              className="header-action"
+                <Link
+                  to="/bank"
+                  className="header-action"
+                  aria-label="Bank details"
+                  title="Bank Details"
+                >
 
-              aria-label="Bank details"
+                  <Landmark size={22} />
 
-              title="Bank Details"
+                  <span>Bank Details</span>
 
-            >
-
-              <Landmark size={22} />
-
-              <span>Bank Details</span>
-
-            </Link>
+                </Link>
 
 
-            <Link
+                <Link
+                  to="/qr"
+                  className="header-action"
+                  aria-label="UPI QR code"
+                  title="UPI QR"
+                >
 
-              to="/qr"
+                  <QrCode size={22} />
 
-              className="header-action"
+                  <span>UPI QR</span>
 
-              aria-label="UPI QR code"
+                </Link>
 
-              title="UPI QR"
+              </>
 
-            >
+            ) : (
 
-              <QrCode size={22} />
+              <Link
+                to="/login"
+                className="header-action"
+                aria-label="Sign in"
+                title="Sign In"
+              >
 
-              <span>UPI QR</span>
+                <LogIn size={22} />
 
-            </Link>
+                <span>Sign In</span>
+
+              </Link>
+
+            )}
 
 
             <button
@@ -223,6 +294,8 @@ export default function MainLayout() {
       </header>
 
 
+      {/* Page Content */}
+
       <main className="page-container">
 
         <Outlet />
@@ -231,6 +304,8 @@ export default function MainLayout() {
 
       </main>
 
+
+      {/* Bottom Navigation */}
 
       <nav
 
@@ -242,7 +317,7 @@ export default function MainLayout() {
 
         <div className="navigation-inner">
 
-          {navigation.map(item => {
+          {visibleNavigation.map(item => {
 
             const Icon = item.icon
 
@@ -278,6 +353,8 @@ export default function MainLayout() {
 
       </nav>
 
+
+      {/* Hamburger Menu */}
 
       {menuOpen && (
 
@@ -322,6 +399,8 @@ export default function MainLayout() {
             </div>
 
 
+            {/* User Profile */}
+
             <div className="menu-profile">
 
               <UserCircle size={44} />
@@ -330,15 +409,25 @@ export default function MainLayout() {
 
                 <strong>
 
-                  {user?.fullName || user?.username}
+                  {isAuthenticated
+
+                    ? user?.fullName || user?.username
+
+                    : 'Welcome, Visitor'}
 
                 </strong>
 
                 <p>
 
-                  {isAdmin
-                    ? 'Administrator'
-                    : 'Committee Member'}
+                  {!isAuthenticated
+
+                    ? 'Public View'
+
+                    : isAdmin
+
+                      ? 'Administrator'
+
+                      : 'Committee Member'}
 
                 </p>
 
@@ -349,85 +438,90 @@ export default function MainLayout() {
 
             <div className="menu-links">
 
-              <Link to="/bank" onClick={closeMenu}>
+              <Link to="/" onClick={closeMenu}>
 
-                <Landmark size={21} />
+                <House size={21} />
 
-                Bank Details
-
-              </Link>
-
-
-              <Link to="/qr" onClick={closeMenu}>
-
-                <QrCode size={21} />
-
-                UPI QR Code
+                Home
 
               </Link>
 
 
-              <Link to="/gallery" onClick={closeMenu}>
+              {isAuthenticated && (
 
-                <Images size={21} />
+                <>
 
-                Committee Gallery
+                  <Link to="/bank" onClick={closeMenu}>
 
-              </Link>
+                    <Landmark size={21} />
 
+                    Bank Details
 
-              <Link to="/audit" onClick={closeMenu}>
-
-                <History size={21} />
-
-                Activity History
-
-              </Link>
+                  </Link>
 
 
-              <Link to="/years" onClick={closeMenu}>
+                  <Link to="/qr" onClick={closeMenu}>
 
-                <CalendarDays size={21} />
+                    <QrCode size={21} />
 
-                Festival Years
+                    UPI QR Code
 
-              </Link>
-
-
-              {canManageEmails && (
-
-                <Link
-
-                  to="/emails"
-
-                  onClick={closeMenu}
-
-                >
-
-                  <Mail size={21} />
-
-                  Email Management
-
-                </Link>
-
-              )}
+                  </Link>
 
 
-              {isAdmin && (
+                  <Link to="/gallery" onClick={closeMenu}>
 
-                <Link
+                    <Images size={21} />
 
-                  to="/users"
+                    Committee Gallery
 
-                  onClick={closeMenu}
+                  </Link>
 
-                >
 
-                  <Users size={21} />
+                  <Link to="/audit" onClick={closeMenu}>
 
-                  User Management
+                    <History size={21} />
 
-                </Link>
+                    Activity History
+
+                  </Link>
+
+
+                  <Link to="/years" onClick={closeMenu}>
+
+                    <CalendarDays size={21} />
+
+                    Festival Years
+
+                  </Link>
+
+
+                  {canManageEmails && (
+
+                    <Link to="/emails" onClick={closeMenu}>
+
+                      <Mail size={21} />
+
+                      Email Management
+
+                    </Link>
+
+                  )}
+
+
+                  {isAdmin && (
+
+                    <Link to="/users" onClick={closeMenu}>
+
+                      <Users size={21} />
+
+                      User Management
+
+                    </Link>
+
+                  )}
+
+                </>
 
               )}
 
@@ -444,39 +538,54 @@ export default function MainLayout() {
 
                   ? <Sun size={21} />
 
-                  : <Moon size={21} />
-
-                }
+                  : <Moon size={21} />}
 
                 {isDarkMode
+
                   ? 'Light Mode'
+
                   : 'Dark Mode'}
 
               </button>
 
 
-              <button
+              {isAuthenticated ? (
 
-                type="button"
+                <button
 
-                className="menu-logout"
+                  type="button"
 
-                onClick={handleLogout}
+                  className="menu-logout"
 
-                disabled={loggingOut}
+                  onClick={handleLogout}
 
-              >
+                  disabled={loggingOut}
 
-                <LogOut size={21} />
+                >
 
-                {loggingOut
-                  ? 'Logging out...'
-                  : 'Logout'}
+                  <LogOut size={21} />
 
-              </button>
+                  {loggingOut
+
+                    ? 'Logging out...'
+
+                    : 'Logout'}
+
+                </button>
+
+              ) : (
+
+                <Link to="/login" onClick={closeMenu}>
+
+                  <LogIn size={21} />
+
+                  Admin / Member Login
+
+                </Link>
+
+              )}
 
             </div>
-
 
             <Footer />
 

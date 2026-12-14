@@ -2,7 +2,13 @@ import {
   Routes,
   Route,
   Navigate,
+  Outlet,
+  useLocation,
 } from 'react-router-dom'
+
+import { useAuth } from './context/AuthContext'
+
+import LoadingScreen from './components/LoadingScreen'
 
 import Login from './pages/Login'
 import Home from './pages/Home'
@@ -19,10 +25,74 @@ import UpiQr from './pages/UpiQr'
 import Gallery from './pages/Gallery'
 import ActivityHistory from './pages/ActivityHistory'
 import EmailManagement from './pages/EmailManagement'
-import UserManagement from './pages/UserManagement'
 
-import ProtectedRoute from './components/ProtectedRoute'
 import MainLayout from './layouts/MainLayout'
+
+
+// Protect financial management pages with committee PIN
+
+function ProtectedRoute() {
+
+  const {
+    isAuthenticated,
+    loading,
+    authError,
+  } = useAuth()
+
+  const location = useLocation()
+
+  if (loading) {
+
+    return (
+      <LoadingScreen
+        message="Verifying committee access..."
+      />
+    )
+
+  }
+
+  if (authError) {
+
+    return (
+
+      <div className="card empty-state">
+
+        <h3>Unable to connect to server</h3>
+
+        <p>Please check your connection and try again.</p>
+
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => window.location.reload()}
+        >
+          Try Again
+        </button>
+
+      </div>
+
+    )
+
+  }
+
+  if (!isAuthenticated) {
+
+    return (
+
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: location }}
+      />
+
+    )
+
+  }
+
+  return <Outlet />
+
+}
+
 
 export default function App() {
 
@@ -30,16 +100,27 @@ export default function App() {
 
     <Routes>
 
+      {/* Shared committee PIN */}
+
       <Route
         path="/login"
         element={<Login />}
       />
 
-      <Route element={<ProtectedRoute />}>
 
-        <Route element={<MainLayout />}>
+      <Route element={<MainLayout />}>
 
-          <Route index element={<Home />} />
+        {/* Public dashboard */}
+
+        <Route
+          index
+          element={<Home />}
+        />
+
+
+        {/* Committee management features */}
+
+        <Route element={<ProtectedRoute />}>
 
           <Route
             path="/donations"
@@ -106,14 +187,12 @@ export default function App() {
             element={<EmailManagement />}
           />
 
-          <Route
-            path="/users"
-            element={<UserManagement />}
-          />
-
         </Route>
 
       </Route>
+
+
+      {/* Redirect unknown URLs to dashboard */}
 
       <Route
         path="*"

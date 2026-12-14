@@ -2,9 +2,9 @@ package com.npgc.finance.config;
 
 import com.npgc.finance.security.CustomUserDetailsService;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 
@@ -16,12 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
-import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
-import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 
 import jakarta.servlet.DispatcherType;
-
-import javax.sql.DataSource;
 
 @Configuration
 @EnableWebSecurity
@@ -34,24 +30,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    public PersistentTokenRepository tokenRepository(
-            DataSource dataSource) {
-
-        JdbcTokenRepositoryImpl repository =
-                new JdbcTokenRepositoryImpl();
-
-        repository.setDataSource(dataSource);
-
-        return repository;
-    }
-
-    @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            CustomUserDetailsService userDetailsService,
-            PersistentTokenRepository tokenRepository,
-            @Value("${APP_REMEMBER_ME_KEY}") String rememberMeKey,
-            @Value("${APP_SECURE_COOKIES:false}") boolean secureCookies
+            CustomUserDetailsService userDetailsService
     ) throws Exception {
 
         http
@@ -62,19 +43,36 @@ public class SecurityConfig {
                     DispatcherType.ERROR
                 ).permitAll()
 
+                // Public authentication endpoints
+
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/auth/csrf"
                 ).permitAll()
 
+                // Public financial dashboard
+
                 .requestMatchers(
                     HttpMethod.GET,
-                    "/health"
+                    "/health",
+                    "/api/public/dashboard",
+                    "/api/public/years"
                 ).permitAll()
+
+                // Individual user management disabled
+
+                .requestMatchers(
+                    "/api/users",
+                    "/api/users/**"
+                ).denyAll()
+
+                // All financial APIs require committee PIN
 
                 .requestMatchers(
                     "/api/**"
                 ).authenticated()
+
+                // React frontend pages and assets
 
                 .requestMatchers(
                     HttpMethod.GET,
@@ -97,8 +95,7 @@ public class SecurityConfig {
                     "/qr",
                     "/gallery",
                     "/audit",
-                    "/emails",
-                    "/users"
+                    "/emails"
                 ).permitAll()
 
                 .anyRequest().authenticated()
@@ -106,7 +103,11 @@ public class SecurityConfig {
 
             .userDetailsService(userDetailsService)
 
+            // Shared PIN authentication
+
             .formLogin(form -> form
+
+                .loginPage("/login")
 
                 .loginProcessingUrl("/api/auth/login")
 
@@ -123,20 +124,7 @@ public class SecurityConfig {
                 .permitAll()
             )
 
-            .rememberMe(remember -> remember
-
-                .key(rememberMeKey)
-
-                .tokenRepository(tokenRepository)
-
-                .userDetailsService(userDetailsService)
-
-                .rememberMeParameter("remember-me")
-
-                .tokenValiditySeconds(30 * 24 * 60 * 60)
-
-                .useSecureCookie(secureCookies)
-            )
+            // Lock application / Logout
 
             .logout(logout -> logout
 
@@ -156,6 +144,8 @@ public class SecurityConfig {
                         response.setStatus(200)
                 )
             )
+
+            // Unauthorized request handling
 
             .exceptionHandling(exception -> exception
 
