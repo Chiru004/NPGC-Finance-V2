@@ -1,0 +1,458 @@
+/* NPGC Finance
+   Developed by DeviChirudeep
+*/
+
+.finance-page {
+  display: grid;
+  gap: 20px;
+}
+
+.finance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--gradient-primary);
+  color: white;
+  padding: 18px;
+  border-radius: 16px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.finance-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.finance-heading-left > svg {
+  color: var(--gold-light);
+}
+
+.finance-heading h2 {
+  font-size: 23px;
+  color: var(--gold-light);
+}
+
+.finance-heading p {
+  color: #e5d3eb;
+  font-size: 12px;
+}
+
+.finance-summary {
+  padding: 26px;
+  border-radius: 20px;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.donation-summary {
+  background: linear-gradient(
+    135deg,
+    #10572b,
+    #218344
+  );
+}
+
+.expense-summary {
+  background: var(--gradient-primary);
+  border: 1px solid var(--gold);
+}
+
+.finance-summary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finance-summary h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.finance-summary p {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.finance-year {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #241b29;
+  border: 1px solid #ffffff;
+  font-weight: 650;
+  font-size: 16px;
+  color-scheme: light;
+}
+
+.finance-toolbar {
+  display: flex;
+  gap: 12px;
+}
+
+.finance-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 0 14px;
+  border-radius: 12px;
+}
+
+.finance-search input {
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  outline: none;
+}
+
+.finance-search:focus-within {
+  border-color: var(--gold);
+}
+
+.finance-filter {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.finance-list {
+  display: grid;
+  gap: 10px;
+}
+
+.donation-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.donor-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--donation-bg);
+  color: var(--donation);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.donor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.donor-info h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.donor-info p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.donation-row > strong {
+  font-size: 18px;
+}
+
+.donation-row > .icon-button {
+  width: 34px;
+}
+
+.record-details {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.record-details strong {
+  color: var(--text-primary);
+}
+
+.finance-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--text-secondary);
+}
+
+.finance-form {
+  max-width: 760px;
+  width: 100%;
+  margin: auto;
+  padding: 24px;
+}
+
+.finance-form h3 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.finance-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.finance-notice {
+  background: var(--primary-soft);
+  color: var(--text-primary);
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.finance-error {
+  background: var(--expense-bg);
+  color: var(--error);
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+.expense-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.expense-summary-grid > div {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.expense-summary-grid h3 {
+  font-size: clamp(19px, 3vw, 25px);
+  color: var(--gold-light);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.expense-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.expense-record {
+  display: grid;
+  gap: 17px;
+}
+
+.expense-record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.expense-record-heading h3 {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.expense-record-heading p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.expense-record-heading .status-label {
+  flex-shrink: 0;
+}
+
+.expense-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.expense-amount-grid p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.expense-amount-grid strong {
+  font-size: 20px;
+}
+
+.expense-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: -9px;
+}
+
+.expense-record .progress-track {
+  background: #e8c879;
+}
+
+[data-theme="dark"] .expense-record .progress-track {
+  background: #755b27;
+}
+
+.expense-record-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+
+.finance-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@media (max-width: 800px) {
+
+  .expense-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .finance-page {
+    gap: 14px;
+  }
+
+  .finance-heading {
+    padding: 12px 8px;
+    gap: 6px;
+  }
+
+  .finance-heading-left {
+    gap: 5px;
+  }
+
+  .finance-heading-left > svg {
+    display: none;
+  }
+
+  .finance-heading-left .icon-button {
+    width: 30px;
+  }
+
+  .finance-heading h2 {
+    font-size: 19px;
+  }
+
+  .finance-heading p {
+    font-size: 10px;
+  }
+
+  .finance-heading .btn {
+    font-size: 11px;
+    padding: 9px;
+  }
+
+  .finance-summary {
+    padding: 20px;
+  }
+
+  .finance-toolbar {
+    gap: 8px;
+  }
+
+  .finance-filter {
+    font-size: 12px;
+    max-width: 135px;
+    padding: 8px;
+  }
+
+  .finance-search {
+    padding: 0 10px;
+  }
+
+  .finance-search input {
+    font-size: 16px;
+  }
+
+  .donation-row {
+    gap: 8px;
+  }
+
+  .donor-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .donor-info h3 {
+    font-size: 13px;
+  }
+
+  .donation-row > strong {
+    font-size: 16px;
+  }
+
+  .donation-row > .icon-button {
+    width: 25px;
+  }
+
+  .finance-form {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .expense-record-heading h3 {
+    font-size: 17px;
+  }
+
+  .expense-amount-grid strong {
+    font-size: 17px;
+  }
+
+}

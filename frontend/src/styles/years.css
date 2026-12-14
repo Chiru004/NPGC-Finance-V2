@@ -1,0 +1,123 @@
+/* NPGC Finance
+   Developed by DeviChirudeep
+*/
+
+.year-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.year-card {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+
+.year-card-selected {
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+.year-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--gradient-primary);
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+
+.year-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.year-information h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.year-information p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.year-opening {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--donation-bg);
+}
+
+.year-opening p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.year-opening h3 {
+  font-size: 26px;
+  margin-top: 5px;
+}
+
+.year-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.year-modal {
+  width: 100%;
+  max-width: 450px;
+  padding: 24px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.year-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.year-modal-heading h2 {
+  font-size: 21px;
+}
+
+@media (max-width: 1000px) {
+  .year-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .year-list {
+    grid-template-columns: 1fr;
+  }
+
+  .year-card {
+    padding: 18px;
+  }
+
+  .year-information h2 {
+    font-size: 24px;
+  }
+
+  .year-modal {
+    padding: 20px;
+  }
+}

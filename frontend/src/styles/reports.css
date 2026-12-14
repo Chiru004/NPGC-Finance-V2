@@ -1,0 +1,182 @@
+/* NPGC Finance
+   Developed by DeviChirudeep
+*/
+
+.report-summary,
+.report-options {
+  display: grid;
+  gap: 18px;
+}
+
+.report-summary h3,
+.report-options h3 {
+  font-size: 18px;
+}
+
+.report-stat {
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.report-stat p {
+  color: var(--text-primary);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.report-stat h3 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.report-option > svg,
+.report-format > svg {
+  color: var(--gold-dark);
+}
+
+.report-option strong {
+  font-size: 14px;
+}
+
+.report-option p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.report-option-active {
+  border: 2px solid var(--gold);
+  background: var(--primary-soft);
+}
+
+.report-format-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-format {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.report-format.report-option-active {
+  border: 2px solid var(--gold);
+  background: var(--primary-soft);
+}
+
+.report-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-actions .btn {
+  min-height: 52px;
+}
+
+.report-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.report-modal {
+  width: 100%;
+  max-width: 430px;
+  padding: 26px;
+  display: grid;
+  gap: 15px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.report-modal h2 {
+  text-align: center;
+  font-size: 21px;
+}
+
+.report-modal > p {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.report-modal-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background: var(--primary-soft);
+  color: var(--gold-dark);
+  border-radius: 18px;
+}
+
+.report-modal .finance-notice p {
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+
+  .report-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-option {
+    min-height: 76px;
+    padding: 12px;
+  }
+
+  .report-stat {
+    padding: 13px;
+  }
+
+  .report-stat h3 {
+    font-size: 20px;
+  }
+
+  .report-actions {
+    gap: 8px;
+  }
+
+  .report-actions .btn {
+    font-size: 12px;
+  }
+
+}

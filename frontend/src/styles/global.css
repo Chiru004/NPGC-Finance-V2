@@ -1,0 +1,872 @@
+/* ========================================
+   NPGC FINANCE - GLOBAL DESIGN SYSTEM
+   Developed by DeviChirudeep
+   ======================================== */
+
+:root {
+
+  /* Brand Colours */
+
+  --primary: #410f50;
+  --primary-dark: #280733;
+  --primary-light: #662078;
+  --primary-soft: #f3eaf6;
+
+  --gold: #e1ae37;
+  --gold-light: #f4cf65;
+  --gold-dark: #b88b21;
+
+  /* Background Colours */
+
+  --background: #f8f5fa;
+  --surface: #ffffff;
+  --surface-secondary: #f4f0f6;
+
+  /* Text Colours */
+
+  --text-primary: #241b29;
+  --text-secondary: #716777;
+  --text-muted: #918797;
+  --text-white: #ffffff;
+
+  /* Financial Colours */
+
+  --donation: #218344;
+  --donation-bg: #eaf6ed;
+
+  --expense: #c43c3c;
+  --expense-bg: #fceeee;
+
+  --paid: #2463b5;
+  --paid-bg: #ebf2fc;
+
+  --outstanding: #b77916;
+  --outstanding-bg: #fff4d9;
+
+  /* Status Colours */
+
+  --success: #218344;
+  --error: #c43c3c;
+  --warning: #b77916;
+  --info: #2463b5;
+
+  /* Borders */
+
+  --border: #e8dfea;
+  --border-light: #f0eaf2;
+
+  /* Shadows */
+
+  --shadow-sm:
+    0 2px 8px rgba(40, 7, 51, 0.05);
+
+  --shadow-md:
+    0 5px 18px rgba(40, 7, 51, 0.08);
+
+  --shadow-lg:
+    0 12px 32px rgba(40, 7, 51, 0.14);
+
+  /* Gradients */
+
+  --gradient-primary:
+    linear-gradient(
+      135deg,
+      #280733 0%,
+      #410f50 55%,
+      #662078 100%
+    );
+
+  --gradient-gold:
+    linear-gradient(
+      135deg,
+      #f4cf65 0%,
+      #e1ae37 100%
+    );
+
+  /* Border Radius */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Layout */
+
+  --header-height: 76px;
+  --bottom-nav-height: 72px;
+  --content-width: 1200px;
+
+  /* Typography */
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  color-scheme: light;
+
+}
+
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+
+[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  --background: #160d1b;
+  --surface: #24152c;
+  --surface-secondary: #302039;
+
+  --primary-soft: #392043;
+
+  --text-primary: #f8f4fa;
+  --text-secondary: #c6b8cc;
+  --text-muted: #a99ab0;
+
+  --border: #49344f;
+  --border-light: #39283f;
+
+  --donation: #70d994;
+  --donation-bg: #193b29;
+
+  --expense: #ff9090;
+  --expense-bg: #442329;
+
+  --paid: #85b7ff;
+  --paid-bg: #20344e;
+
+  --outstanding: #f4cf65;
+  --outstanding-bg: #47371c;
+
+  --success: #70d994;
+  --error: #ff9090;
+  --warning: #f4cf65;
+  --info: #85b7ff;
+
+  --shadow-sm:
+    0 2px 8px rgba(0, 0, 0, 0.15);
+
+  --shadow-md:
+    0 5px 18px rgba(0, 0, 0, 0.25);
+
+  --shadow-lg:
+    0 12px 32px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* ========================================
+   GLOBAL RESET
+   ======================================== */
+
+*,
+*::before,
+*::after {
+
+  box-sizing: border-box;
+
+}
+
+html {
+
+  width: 100%;
+  min-height: 100%;
+
+  -webkit-text-size-adjust: 100%;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--background);
+
+  color: var(--text-primary);
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+}
+
+#root {
+
+  width: 100%;
+  min-height: 100vh;
+
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+
+  margin: 0;
+
+}
+
+button,
+input,
+textarea,
+select {
+
+  font: inherit;
+
+}
+
+button {
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+button:disabled {
+
+  cursor: not-allowed;
+
+  opacity: 0.55;
+
+}
+
+a {
+
+  color: inherit;
+
+  text-decoration: none;
+
+}
+
+img {
+
+  display: block;
+
+  max-width: 100%;
+
+}
+
+svg {
+
+  flex-shrink: 0;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+  outline: 3px solid var(--gold);
+
+  outline-offset: 3px;
+
+}
+
+
+/* ========================================
+   APPLICATION LAYOUT
+   ======================================== */
+
+.app-container {
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--background);
+
+}
+
+.page-container {
+
+  width: 100%;
+
+  max-width: var(--content-width);
+
+  margin: 0 auto;
+
+  padding: 20px;
+
+  padding-bottom:
+    calc(
+      var(--bottom-nav-height)
+      + env(safe-area-inset-bottom, 0px)
+      + 24px
+    );
+
+}
+
+.page-title {
+
+  font-size: 24px;
+  font-weight: 750;
+
+  line-height: 1.25;
+
+}
+
+.page-subtitle {
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+
+  margin-top: 4px;
+
+}
+
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-lg);
+
+  padding: 18px;
+
+  box-shadow: var(--shadow-sm);
+
+}
+
+.card-elevated {
+
+  box-shadow: var(--shadow-md);
+
+}
+
+.card-title {
+
+  font-size: 15px;
+  font-weight: 700;
+
+}
+
+.card-subtitle {
+
+  font-size: 12px;
+
+  color: var(--text-secondary);
+
+}
+
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 46px;
+
+  padding: 12px 18px;
+
+  border: 1px solid transparent;
+
+  border-radius: var(--radius-md);
+
+  font-size: 14px;
+  font-weight: 650;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+
+}
+
+.btn:not(:disabled):active {
+
+  transform: scale(0.98);
+
+}
+
+.btn-primary {
+
+  background: var(--gradient-primary);
+
+  color: #ffffff;
+
+  box-shadow: var(--shadow-sm);
+
+}
+
+.btn-gold {
+
+  background: var(--gradient-gold);
+
+  color: #280733;
+
+}
+
+.btn-outline {
+
+  background: var(--surface);
+
+  color: var(--text-primary);
+
+  border-color: var(--border);
+
+}
+
+.btn-danger {
+
+  background: #c43c3c;
+
+  color: #ffffff;
+
+}
+
+.btn-block {
+
+  width: 100%;
+
+}
+
+.icon-button {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+
+  border-radius: var(--radius-md);
+
+  background: transparent;
+
+  color: inherit;
+
+}
+
+
+/* ========================================
+   FORM ELEMENTS
+   ======================================== */
+
+.form-group {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-bottom: 16px;
+
+}
+
+.form-label {
+
+  font-size: 13px;
+  font-weight: 650;
+
+  color: var(--text-primary);
+
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+
+  width: 100%;
+
+  min-height: 46px;
+
+  padding: 12px 14px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-md);
+
+  color: var(--text-primary);
+
+  font-size: 16px;
+
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+
+  color: var(--text-muted);
+
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+
+  border-color: var(--gold-dark);
+
+}
+
+.form-textarea {
+
+  min-height: 100px;
+
+  resize: vertical;
+
+}
+
+.form-error {
+
+  color: var(--error);
+
+  font-size: 12px;
+
+}
+
+
+/* ========================================
+   FINANCIAL VALUES
+   ======================================== */
+
+.amount {
+
+  font-weight: 750;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+
+}
+
+.amount-donation {
+
+  color: var(--donation);
+
+}
+
+.amount-expense {
+
+  color: var(--expense);
+
+}
+
+.amount-paid {
+
+  color: var(--paid);
+
+}
+
+.amount-outstanding {
+
+  color: var(--outstanding);
+
+}
+
+.financial-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+}
+
+
+/* ========================================
+   PAYMENT PROGRESS BAR
+   ======================================== */
+
+.progress-track {
+
+  width: 100%;
+
+  height: 9px;
+
+  border-radius: 999px;
+
+  background: var(--outstanding-bg);
+
+  overflow: hidden;
+
+}
+
+.progress-fill {
+
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: var(--donation);
+
+  transition: width 0.4s ease;
+
+}
+
+
+/* ========================================
+   STATUS LABELS
+   ======================================== */
+
+.status-label {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 650;
+
+}
+
+.status-paid {
+
+  background: var(--donation-bg);
+
+  color: var(--donation);
+
+}
+
+.status-partial {
+
+  background: var(--outstanding-bg);
+
+  color: var(--outstanding);
+
+}
+
+.status-unpaid {
+
+  background: var(--expense-bg);
+
+  color: var(--expense);
+
+}
+
+
+/* ========================================
+   LOADING SPINNER
+   ======================================== */
+
+.loading-spinner {
+
+  width: 32px;
+  height: 32px;
+
+  border: 3px solid var(--border);
+
+  border-top-color: var(--gold-dark);
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}
+
+.loading-container {
+
+  min-height: 220px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--text-secondary);
+
+}
+
+
+/* ========================================
+   EMPTY STATES
+   ======================================== */
+
+.empty-state {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 40px 20px;
+
+  gap: 12px;
+
+  color: var(--text-secondary);
+
+}
+
+
+/* ========================================
+   COPYRIGHT FOOTER
+   ======================================== */
+
+.app-footer {
+
+  padding: 22px 12px;
+
+  text-align: center;
+
+  color: var(--text-secondary);
+
+  font-size: 11px;
+
+  line-height: 1.8;
+
+}
+
+.app-footer strong {
+
+  color: var(--text-primary);
+
+  font-weight: 650;
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .page-container {
+
+    padding: 14px;
+
+    padding-bottom:
+      calc(
+        var(--bottom-nav-height)
+        + env(safe-area-inset-bottom, 0px)
+        + 24px
+      );
+
+  }
+
+  .page-title {
+
+    font-size: 21px;
+
+  }
+
+  .card {
+
+    padding: 14px;
+
+  }
+
+  .financial-grid {
+
+    gap: 10px;
+
+  }
+
+  .btn {
+
+    padding: 11px 12px;
+
+    font-size: 13px;
+
+  }
+
+}
+
+
+/* ========================================
+   DESKTOP RESPONSIVENESS
+   ======================================== */
+
+@media (min-width: 1024px) {
+
+  .page-container {
+
+    padding: 28px;
+
+  }
+
+  .financial-grid {
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+
+  }
+
+}
